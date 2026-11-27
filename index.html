@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="Painel pessoal para acompanhar e planejar a compra da Kawasaki Ninja 250R.">
+  <title>Meta Moto — Plano Ninja 250R</title>
+  <style>
+    :root {
+      --paper: #f4f5ef;
+      --white: #fff;
+      --ink: #17231e;
+      --muted: #748078;
+      --line: #e5e9e2;
+      --forest: #183d31;
+      --forest-2: #214d3e;
+      --lime: #d9f36b;
+      --lime-dark: #a5c83d;
+      --coral: #e57f61;
+      --coral-pale: #fff1eb;
+      --green-pale: #edf4e9;
+      --shadow: 0 12px 35px rgba(25, 45, 34, .055);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 27px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 27px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 12px; background: var(--forest); color: var(--lime); display: grid; place-items: center; font-weight: 850; font-size: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .brand-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; margin-top: 2px; }
+    .updated { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 7px; }
+    .updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #82b649; }
+    .hero { position: relative; overflow: hidden; background: var(--forest); color: #fff; border-radius: 28px; padding: 33px 38px 31px; min-height: 220px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 18px 42px rgba(24,61,49,.13); }
+    .hero::after { content: ""; position: absolute; width: 380px; height: 380px; right: 55px; top: -228px; border: 1px solid rgba(217,243,107,.18); border-radius: 50%; box-shadow: 0 0 0 35px rgba(217,243,107,.035), 0 0 0 75px rgba(217,243,107,.025); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 1; max-width: 590px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: 10px; font-weight: 760; color: var(--lime); }
+    h1 { font-size: clamp(27px, 4vw, 39px); letter-spacing: -.055em; line-height: 1.08; margin: 13px 0 12px; font-weight: 730; }
+    .hero p { color: rgba(255,255,255,.7); margin: 0; line-height: 1.65; font-size: 13px; max-width: 480px; }
+    .hero-chip { z-index: 1; position: relative; flex: 0 0 auto; margin-left: 24px; border: 1px solid rgba(217,243,107,.24); background: rgba(217,243,107,.08); border-radius: 16px; padding: 16px 19px; min-width: 168px; }
+    .hero-chip small { display: block; font-size: 10px; color: rgba(255,255,255,.65); margin-bottom: 6px; }
+    .hero-chip strong { color: var(--lime); font-size: 20px; letter-spacing: -.04em; }
+    .hero-chip span { display: block; color: rgba(255,255,255,.65); font-size: 10px; margin-top: 4px; }
+    .section-label { display: flex; align-items: center; justify-content: space-between; margin: 29px 2px 13px; }
+    .section-label h2 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 770; }
+    .section-label span { color: var(--muted); font-size: 11px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .metric { background: var(--white); border: 1px solid rgba(225,231,222,.8); border-radius: 17px; padding: 19px 20px 18px; min-height: 111px; box-shadow: var(--shadow); }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; font-weight: 580; }
+    .metric-icon { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 9px; background: var(--green-pale); color: var(--forest); font-size: 13px; font-weight: 800; }
+    .metric-value { margin-top: 11px; font-size: 24px; font-weight: 740; letter-spacing: -.055em; line-height: 1; }
+    .metric-foot { color: var(--muted); font-size: 10px; margin-top: 7px; }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, .82fr); gap: 14px; margin-top: 14px; align-items: stretch; }
+    .panel { background: var(--white); border: 1px solid rgba(225,231,222,.8); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .chart-panel { padding: 23px 24px 18px; min-height: 326px; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .panel-title { font-size: 14px; font-weight: 730; letter-spacing: -.02em; }
+    .panel-desc { font-size: 10px; color: var(--muted); margin-top: 5px; }
+    .period-tag { flex: none; border: 1px solid var(--line); color: var(--muted); border-radius: 9px; padding: 7px 9px; font-size: 9px; font-weight: 650; }
+    .chart-wrap { height: 195px; margin-top: 12px; position: relative; }
+    #projectionChart { width: 100%; height: 100%; overflow: visible; }
+    .chart-legend { display: flex; gap: 17px; color: var(--muted); font-size: 10px; padding-top: 4px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--forest-2); }
+    .legend-dash { width: 15px; border-top: 1.5px dashed var(--coral); }
+    .plan-panel { padding: 23px 22px; display: flex; flex-direction: column; }
+    .plan-panel .panel-desc { max-width: 260px; line-height: 1.5; }
+    .contribution-label { margin-top: 24px; font-size: 10px; font-weight: 660; color: var(--muted); }
+    .input-money { margin-top: 9px; display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); background: #fafbf8; border-radius: 13px; padding: 0 13px; height: 48px; transition: border .15s, box-shadow .15s; }
+    .input-money:focus-within { border-color: var(--forest-2); box-shadow: 0 0 0 3px rgba(33,77,62,.08); }
+    .input-money span { color: var(--muted); font-weight: 650; }
+    .input-money input { border: 0; outline: 0; width: 100%; background: transparent; color: var(--ink); font-size: 17px; font-weight: 730; letter-spacing: -.03em; }
+    .input-money input::-webkit-inner-spin-button { opacity: 0; }
+    .hint { color: var(--muted); font-size: 9px; margin-top: 6px; }
+    .divider { height: 1px; background: var(--line); margin: 19px 0 15px; }
+    .calc-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--muted); margin: 8px 0; }
+    .calc-row strong { color: var(--ink); text-align: right; font-weight: 690; }
+    .calc-row.highlight strong { color: var(--forest); }
+    .insight { margin-top: auto; padding: 12px 13px; border-radius: 13px; background: var(--coral-pale); color: #754330; font-size: 10px; line-height: 1.55; }
+    .insight b { color: #633a2b; }
+    .insight.good { background: var(--green-pale); color: #345c36; }
+    .tracker-row { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(260px,.7fr); gap: 14px; margin-top: 14px; }
+    .tracker { padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .tracker h3 { margin: 0; font-size: 13px; letter-spacing: -.02em; }
+    .tracker p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .tracker .fineprint { font-size: 9px; margin-top: 8px; }
+    .primary-btn { background: var(--forest); color: var(--lime); border: 0; border-radius: 12px; padding: 12px 16px; font-size: 10px; font-weight: 740; white-space: nowrap; box-shadow: 0 6px 15px rgba(24,61,49,.13); transition: transform .15s, background .15s; }
+    .primary-btn:hover { background: var(--forest-2); transform: translateY(-1px); }
+    .primary-btn:disabled { opacity: .52; cursor: not-allowed; transform: none; }
+    .mini-stat { padding: 21px 22px; display: flex; flex-direction: column; justify-content: center; }
+    .mini-stat .caption { color: var(--muted); font-size: 10px; }
+    .mini-stat strong { margin-top: 8px; font-size: 23px; letter-spacing: -.05em; }
+    .mini-stat small { color: var(--muted); margin-top: 5px; font-size: 9px; }
+    .schedule-panel { margin-top: 14px; overflow: hidden; }
+    .schedule-head { padding: 21px 24px 16px; display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; }
+    .schedule-tools { display: flex; align-items: center; gap: 8px; }
+    .schedule-tools span { border-radius: 9px; background: #f3f5f1; color: var(--muted); padding: 7px 9px; font-size: 9px; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 580px; }
+    thead { background: #f8f9f6; }
+    th { color: var(--muted); text-align: left; text-transform: uppercase; font-size: 8px; letter-spacing: .1em; font-weight: 700; padding: 10px 24px; }
+    td { padding: 11px 24px; border-top: 1px solid #eff1ed; font-size: 10px; }
+    tbody tr:hover { background: #fbfcfa; }
+    .month-name { font-weight: 680; color: var(--ink); }
+    .amount-cell { font-weight: 650; }
+    .balance-cell { color: #4d5c53; font-variant-numeric: tabular-nums; }
+    .status { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; font-size: 8px; padding: 5px 8px; font-weight: 700; white-space: nowrap; }
+    .status.planned { background: #f0f2ee; color: #748078; }
+    .status.complete { background: #edf4e9; color: #426842; }
+    .status.complete::before { content: "✓"; }
+    .status.planned::before { content: "·"; font-size: 15px; line-height: 6px; }
+    .note-row { padding: 14px 24px 17px; border-top: 1px solid #eff1ed; color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .footer { margin-top: 19px; display: flex; justify-content: space-between; gap: 12px; color: #8b958e; font-size: 9px; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 10; border-radius: 12px; padding: 12px 16px; background: var(--ink); color: white; box-shadow: 0 12px 32px rgba(0,0,0,.16); font-size: 11px; transition: all .22s; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media(max-width:900px) { .metric-grid { grid-template-columns: repeat(2,1fr); } .main-grid { grid-template-columns: 1fr; } .plan-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .plan-panel .panel-head { grid-column:1 / -1; } .contribution-label { margin-top: 20px; } .plan-panel .divider { grid-column:1 / -1; margin: 15px 0 6px; } .plan-panel .calc-row { grid-column: 1 / -1; } .plan-panel .insight { grid-column: 1 / -1; margin-top: 14px; } }
+    @media(max-width:650px) { .shell { width: min(100% - 28px, 520px); padding-top: 17px; } .topbar { margin-bottom: 17px; } .updated { font-size: 9px; } .hero { padding: 25px 22px; min-height: 0; align-items: flex-start; flex-direction: column; gap: 19px; border-radius: 22px; } .hero::after { right: -114px; top: -220px; } .hero-chip { margin-left: 0; min-width: 148px; padding: 12px 15px; } h1 { font-size: 29px; max-width: 360px; } .section-label { margin-top: 23px; } .section-label span { font-size: 9px; } .metric-grid { gap: 9px; } .metric { padding: 15px 14px; min-height: 100px; border-radius: 15px; } .metric-value { font-size: 21px; } .metric-top { font-size: 9px; } .metric-icon { width: 24px; height: 24px; } .main-grid, .tracker-row { gap: 10px; margin-top: 10px; } .chart-panel { padding: 19px 17px 15px; min-height: 300px; } .chart-wrap { height: 180px; margin-top: 17px; } .plan-panel { padding: 19px 17px; display: flex; } .plan-panel .divider { margin: 17px 0 14px; } .tracker { padding: 18px 17px; align-items: flex-start; flex-direction: column; gap: 14px; } .primary-btn { width: 100%; } .mini-stat { padding: 17px; } .mini-stat strong { font-size: 20px; } .schedule-head { padding: 19px 17px 14px; } th { padding: 10px 17px; } td { padding: 11px 17px; } .note-row { padding: 13px 17px 15px; } .footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">M</div><div>meta moto<span class="brand-sub">painel pessoal</span></div></div>
+      <div class="updated">Plano atualizado <span id="updatedDate"></span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">Seu próximo destino · Kawasaki Ninja 250R</div>
+        <h1 id="heroTitle">Sua Ninja está tomando forma.</h1>
+        <p>Um plano claro para transformar cada aporte em progresso. A meta é R$ 15.000 até dezembro de 2027 — acompanhe o caminho, mês a mês.</p>
+      </div>
+      <div class="hero-chip"><small>Prazo da meta</small><strong>DEZ · 2027</strong><span>13 aportes planejados · dez/26 a dez/27</span></div>
+    </section>
+
+    <div class="section-label"><h2>Visão geral</h2><span>Projeções sem contar rendimentos</span></div>
+    <section class="metric-grid" aria-label="Indicadores da meta">
+      <article class="metric"><div class="metric-top"><span>Já guardado</span><span class="metric-icon" aria-hidden="true">↗</span></div><div class="metric-value" id="savedValue">—</div><div class="metric-foot" id="savedFoot">Ponto de partida</div></article>
+      <article class="metric"><div class="metric-top"><span>Meta total</span><span class="metric-icon" aria-hidden="true">◎</span></div><div class="metric-value" id="goalValue">R$ 15.000</div><div class="metric-foot">Objetivo para a moto</div></article>
+      <article class="metric"><div class="metric-top"><span>Depósito mensal</span><span class="metric-icon" aria-hidden="true">＋</span></div><div class="metric-value" id="monthlyValue">—</div><div class="metric-foot">Plano ajustável</div></article>
+      <article class="metric"><div class="metric-top"><span>Projeção em dez/27</span><span class="metric-icon" aria-hidden="true">◷</span></div><div class="metric-value" id="deadlineValue">—</div><div class="metric-foot" id="deadlineFoot">Com os aportes previstos</div></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head"><div><div class="panel-title">Trajetória da sua meta</div><div class="panel-desc">Saldo projetado acumulado até dezembro de 2027</div></div><div class="period-tag">DEZ/26 — DEZ/27</div></div>
+        <div class="chart-wrap"><svg id="projectionChart" viewBox="0 0 700 210" role="img" aria-label="Gráfico de evolução projetada da poupança"></svg></div>
+        <div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Plano de aportes</span><span class="legend-item"><i class="legend-dash"></i>Meta de R$ 15.000</span></div>
+      </article>
+
+      <article class="panel plan-panel">
+        <div class="panel-head"><div><div class="panel-title">Ajuste seu plano</div><div class="panel-desc">Teste diferentes valores e veja o efeito no prazo e no saldo final.</div></div></div>
+        <label class="contribution-label" for="monthlyInput">Quanto pretende guardar por mês?</label>
+        <div class="input-money"><span>R$</span><input id="monthlyInput" type="number" min="0" step="50" inputmode="decimal" aria-label="Valor mensal a guardar em reais"></div>
+        <div class="hint">Seu plano atual é R$ 500 por mês.</div>
+        <div class="divider"></div>
+        <div class="calc-row"><span>Falta para a meta</span><strong id="remainingValue">—</strong></div>
+        <div class="calc-row"><span>Para chegar até dez/27</span><strong id="neededMonthly">—</strong></div>
+        <div class="calc-row highlight"><span>Data estimada no ritmo atual</span><strong id="estimatedDate">—</strong></div>
+        <div id="insightBox" class="insight" aria-live="polite">Calculando sua projeção…</div>
+      </article>
+    </section>
+
+    <section class="tracker-row">
+      <article class="panel tracker">
+        <div><h3>Registrou seu aporte deste mês?</h3><p id="trackerText">Marque o depósito quando realmente guardar. O valor entra no seu saldo e fica salvo neste navegador.</p><p class="fineprint">O painel não movimenta dinheiro; serve só para controle pessoal.</p></div>
+        <button id="depositButton" class="primary-btn" type="button">Registrar depósito</button>
+      </article>
+      <article class="panel mini-stat"><span class="caption">Ainda falta para a meta</span><strong id="gapValue">—</strong><small id="gapCaption">Projeção ao fim do prazo</small></article>
+    </section>
+
+    <section class="panel schedule-panel" aria-labelledby="scheduleTitle">
+      <div class="schedule-head"><div><div class="panel-title" id="scheduleTitle">Seu calendário de aportes</div><div class="panel-desc">Previsão mensal considerando apenas o valor planejado.</div></div><div class="schedule-tools"><span id="scheduleCount">13 meses</span></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Mês</th><th>Aporte</th><th>Saldo projetado</th><th>Situação</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+      <div class="note-row" id="scheduleNote">A projeção assume o primeiro aporte em dezembro de 2026. Depósitos registrados aparecem como concluídos; os demais continuam previstos.</div>
+    </section>
+
+    <footer class="footer"><span>Meta Moto · ferramenta pessoal de planejamento</span><span>Seus registros ficam armazenados apenas neste navegador.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    const GOAL = 15000;
+    const INITIAL = 257;
+    const START_YEAR = 2026;
+    const START_MONTH = 11; // dezembro, índice JS
+    const DEADLINE_YEAR = 2027;
+    const DEADLINE_MONTH = 11;
+    const STORE = 'meta-moto-ninja250r-v1';
+    const money = n => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Math.round(n));
+    const monthKey = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
+    const monthLabel = (y, m, short = false) => new Intl.DateTimeFormat('pt-BR', { month: short ? 'short' : 'long', year: 'numeric' }).format(new Date(y, m, 1));
+    const loadState = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORE) || '{}');
+        return { monthly: Number.isFinite(+parsed.monthly) ? Math.max(0, +parsed.monthly) : 500, deposits: parsed.deposits && typeof parsed.deposits === 'object' ? parsed.deposits : {} };
+      } catch { return { monthly: 500, deposits: {} }; }
+    };
+    let state = loadState();
+    const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+    const monthsToDeadline = () => {
+      const count = (DEADLINE_YEAR - START_YEAR) * 12 + DEADLINE_MONTH - START_MONTH + 1;
+      return Array.from({ length: count }, (_, i) => { const t = START_MONTH + i; return { year: START_YEAR + Math.floor(t / 12), month: t % 12, key: monthKey(START_YEAR + Math.floor(t / 12), t % 12) }; });
+    };
+    const getActual = () => INITIAL + Object.values(state.deposits).reduce((a, v) => a + Math.max(0, Number(v) || 0), 0);
+    const deadlinePlan = () => {
+      const schedule = monthsToDeadline();
+      const paidInside = schedule.reduce((n, m) => n + (state.deposits[m.key] !== undefined ? 1 : 0), 0);
+      const pending = schedule.length - paidInside;
+      const balance = getActual();
+      return { schedule, pending, paidInside, balance, projected: balance + pending * state.monthly };
+    };
+    const getEstimatedDate = () => {
+      const { schedule, pending, balance } = deadlinePlan();
+      if (balance >= GOAL) return 'Meta atingida';
+      if (state.monthly <= 0) return 'Sem previsão';
+      const afterDeadline = Math.max(0, Math.ceil((GOAL - (balance + pending * state.monthly)) / state.monthly));
+      const last = schedule[schedule.length - 1];
+      const totalMonthsAfterStart = schedule.length + afterDeadline - 1;
+      const base = START_MONTH + totalMonthsAfterStart;
+      const year = START_YEAR + Math.floor(base / 12);
+      const month = base % 12;
+      return monthLabel(year, month, false);
+    };
+    const drawChart = (plan) => {
+      const svg = document.getElementById('projectionChart');
+      const W = 700, H = 210, left = 49, right = 15, top = 16, bottom = 28;
+      const chartW = W - left - right, chartH = H - top - bottom;
+      const maxV = Math.max(GOAL * 1.06, plan.projected * 1.12, 1000);
+      const y = v => top + chartH - (Math.min(v, maxV) / maxV) * chartH;
+      const schedule = plan.schedule;
+      let running = INITIAL;
+      const values = [INITIAL];
+      schedule.forEach(m => { running += state.deposits[m.key] !== undefined ? Math.max(0, Number(state.deposits[m.key]) || 0) : state.monthly; values.push(running); });
+      const x = i => left + (i / (values.length - 1)) * chartW;
+      const points = values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      const area = `${left},${y(values[0])} ${points} ${x(values.length - 1)},${top + chartH} ${left},${top + chartH}`;
+      const goalY = y(GOAL);
+      const grid = [0, .25, .5, .75, 1].map(p => {
+        const val = maxV * p, yy = y(val);
+        return `<line x1="${left}" y1="${yy}" x2="${W-right}" y2="${yy}" stroke="#edf0eb" stroke-width="1"/><text x="${left-9}" y="${yy+3}" text-anchor="end" fill="#8a948d" font-size="9" font-family="Inter,system-ui">${val === 0 ? '0' : `${Math.round(val/1000)}k`}</text>`;
+      }).join('');
+      const labelIndices = [0, 3, 6, 9, 12, 13].filter(i => i < values.length);
+      const labels = labelIndices.map(i => {
+        const mo = i === 0 ? schedule[0] : schedule[i - 1];
+        const text = i === 0 ? 'início' : new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(new Date(mo.year, mo.month, 1)).replace('.', '');
+        return `<text x="${x(i)}" y="${H-6}" text-anchor="middle" fill="#87928a" font-size="9" font-family="Inter,system-ui">${text}</text>`;
+      }).join('');
+      const targetLabelY = Math.max(12, goalY - 6);
+      const lastX = x(values.length - 1), lastY = y(values[values.length - 1]);
+      svg.innerHTML = `<defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#84a94d" stop-opacity=".20"/><stop offset="100%" stop-color="#84a94d" stop-opacity=".015"/></linearGradient></defs>${grid}<line x1="${left}" y1="${goalY}" x2="${W-right}" y2="${goalY}" stroke="#e57f61" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W-right-1}" y="${targetLabelY}" text-anchor="end" fill="#bd6e54" font-size="9" font-weight="700" font-family="Inter,system-ui">META ${money(GOAL)}</text><polygon points="${area}" fill="url(#areaFill)"/><polyline points="${points}" fill="none" stroke="#315c43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${values.map((v,i)=> i===values.length-1 ? `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#d9f36b" stroke="#315c43" stroke-width="2"/>` : '').join('')}<text x="${Math.max(left+4,lastX-7)}" y="${Math.max(top+10,lastY-10)}" text-anchor="end" fill="#315c43" font-size="9" font-weight="700" font-family="Inter,system-ui">${money(values[values.length-1])}</text>${labels}`;
+    };
+    const renderSchedule = (plan) => {
+      const tbody = document.getElementById('scheduleBody');
+      let projected = INITIAL;
+      tbody.innerHTML = plan.schedule.map(m => {
+        const registered = state.deposits[m.key] !== undefined;
+        const amount = registered ? Math.max(0, Number(state.deposits[m.key]) || 0) : state.monthly;
+        projected += amount;
+        return `<tr><td class="month-name">${monthLabel(m.year, m.month, false)}</td><td class="amount-cell">${money(amount)}</td><td class="balance-cell">${money(projected)}</td><td><span class="status ${registered ? 'complete' : 'planned'}">${registered ? 'Aporte registrado' : 'Previsto'}</span></td></tr>`;
+      }).join('');
+      const pending = plan.pending;
+      const btn = document.getElementById('depositButton');
+      btn.disabled = pending === 0 || state.monthly <= 0;
+      btn.textContent = pending === 0 ? 'Plano concluído' : `Registrar ${money(state.monthly)}`;
+      const next = plan.schedule.find(m => state.deposits[m.key] === undefined);
+      document.getElementById('trackerText').textContent = next ? `Próximo aporte previsto: ${monthLabel(next.year, next.month, false)}. Marque depois de realmente guardar; o valor fica salvo neste navegador.` : 'Todos os aportes previstos até dezembro de 2027 foram registrados.';
+      document.getElementById('scheduleCount').textContent = `${plan.schedule.length} meses`;
+    };
+    const render = () => {
+      const plan = deadlinePlan();
+      const remaining = Math.max(0, GOAL - plan.balance);
+      const projectedGap = Math.max(0, GOAL - plan.projected);
+      const required = plan.pending > 0 ? Math.ceil(remaining / plan.pending) : (remaining === 0 ? 0 : Infinity);
+      document.getElementById('savedValue').textContent = money(plan.balance);
+      const nDeposits = Object.keys(state.deposits).length;
+      document.getElementById('savedFoot').textContent = nDeposits ? `${nDeposits} aporte${nDeposits === 1 ? '' : 's'} registrado${nDeposits === 1 ? '' : 's'}` : 'Saldo inicial informado';
+      document.getElementById('monthlyValue').textContent = money(state.monthly);
+      document.getElementById('deadlineValue').textContent = money(plan.projected);
+      document.getElementById('deadlineFoot').textContent = projectedGap ? `${Math.round((plan.projected / GOAL) * 100)}% da meta projetada` : 'Meta atingida no prazo';
+      document.getElementById('remainingValue').textContent = money(remaining);
+      document.getElementById('neededMonthly').textContent = Number.isFinite(required) ? `${money(required)} / mês` : 'Meta já alcançada';
+      document.getElementById('estimatedDate').textContent = getEstimatedDate();
+      document.getElementById('gapValue').textContent = money(projectedGap);
+      document.getElementById('gapCaption').textContent = projectedGap ? `Diferença projetada em dez/27 · ${Math.round((plan.projected / GOAL) * 100)}% da meta` : 'Projeção alcança a meta até dez/27';
+      const insight = document.getElementById('insightBox');
+      if (plan.projected >= GOAL) {
+        insight.className = 'insight good';
+        insight.innerHTML = `<b>Meta no prazo.</b> Mantendo esse plano, você chega a ${money(plan.projected)} até dezembro de 2027.`;
+      } else if (state.monthly <= 0) {
+        insight.className = 'insight';
+        insight.innerHTML = `<b>Sem aportes previstos.</b> Para atingir R$ 15.000 até dezembro de 2027, ajuste o valor mensal ou amplie o prazo.`;
+      } else {
+        insight.className = 'insight';
+        insight.innerHTML = `<b>No ritmo atual, faltariam ${money(projectedGap)} em dez/27.</b> Para alcançar a meta nesse prazo, seriam necessários cerca de ${money(required)} por mês nos meses restantes.`;
+      }
+      renderSchedule(plan);
+      drawChart(plan);
+      save();
+    };
+    document.getElementById('monthlyInput').addEventListener('input', e => {
+      const parsed = Number(e.target.value);
+      state.monthly = Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+      render();
+    });
+    document.getElementById('depositButton').addEventListener('click', () => {
+      const next = monthsToDeadline().find(m => state.deposits[m.key] === undefined);
+      if (!next || state.monthly <= 0) return;
+      state.deposits[next.key] = state.monthly;
+      save(); render();
+      const toast = document.getElementById('toast');
+      toast.textContent = `Aporte de ${money(state.monthly)} registrado em ${monthLabel(next.year, next.month, false)}.`;
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+    document.getElementById('updatedDate').textContent = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date()).replace('.', '');
+    document.getElementById('monthlyInput').value = state.monthly;
+    render();
+  })();
+  </script>
+</body>
+</html>
